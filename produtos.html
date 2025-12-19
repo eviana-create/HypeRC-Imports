@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Estoque | Loja de Roupas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h2>Cadastro de Produto</h2>
+
+<input id="nome" placeholder="Nome do produto">
+
+<select id="tamanho">
+  <option value="">Tamanho</option>
+  <option>P</option>
+  <option>M</option>
+  <option>G</option>
+  <option>GG</option>
+</select>
+
+<input id="quantidade" type="number" placeholder="Quantidade">
+
+<button id="btnSalvar">Salvar</button>
+
+<hr>
+
+<h3>Estoque Atual</h3>
+<ul id="lista"></ul>
+
+<script type="module" src="js/produtos.js"></script>
+</body>
+</html>
