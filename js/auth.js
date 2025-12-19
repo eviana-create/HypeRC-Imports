@@ -6,7 +6,7 @@ document.getElementById("btgLogin").addEventListener("click", async () => {
     const senha = document.getElementById("senha").Value;
 
     try {
-        await signInWithEmailAndPassword(auth, email, senha):
+        await signInWithEmailAndPassword(auth, email, senha);
         window.location.href = "produtos.html";
     } catch (error) {
         alert("Erro no login");
