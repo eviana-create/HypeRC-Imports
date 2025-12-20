@@ -39,8 +39,8 @@ btnAdicionar.addEventListener("click", () => {
   const estoque = Number(opt.dataset.estoque);
   const preco = Number(opt.dataset.preco);
 
-  if (qtd <= 0 || qtd > estoque) {
-    alert("Quantidade inválida.");
+  if (qtd <= 0 || qtd >= estoque) {
+    alert("Quantidade inválida, estoque não pode zerar.");
     return;
   }
 
@@ -49,6 +49,7 @@ btnAdicionar.addEventListener("click", () => {
     nome: opt.textContent,
     qtd,
     preco,
+    estoqueAtual: estoque,
     subtotal: qtd * preco
   });
 
@@ -87,12 +88,20 @@ btnFinalizar.addEventListener("click", async () => {
 
   // BAIXAR ESTOQUE
   for (const item of carrinho) {
+    const estoqueRestante = item.estoqueAtual - item.qtd;
+
+    if (estoqueRestante <= 0) {
+      alert("Erro: estoque insuficiente.");
+      return;
+    }
+
     const ref = doc(db, "produtos", item.id);
     await updateDoc(ref, {
-      quantidade: item.estoqueRestante // vamos corrigir isso no próximo passo
+      quantidade: estoqueRestante
     });
   }
 
-  alert("Venda registrada!");
+  alert("Venda finalizada com sucesso!");
   window.location.reload();
 });
+
