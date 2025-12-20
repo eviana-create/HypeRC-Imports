@@ -73,7 +73,7 @@ btnSalvar.addEventListener("click", async () => {
   valorCompra: compra,
   valorVenda: venda,
   subtotal: venda * qtd,
-  lucro: (venda - compra) * qtd
+  lucro: (venda - (compra || 0)) * qtd
 };
 
 
@@ -104,7 +104,7 @@ btnCancelar.addEventListener("click", () => {
 });
 
 // LISTAGEM
-const q = query(collection(db, "produtos"), orderBy("criadoEm"));
+const q = collection(db, "produtos");
 
 onSnapshot(q, snapshot => {
   lista.innerHTML = "";
