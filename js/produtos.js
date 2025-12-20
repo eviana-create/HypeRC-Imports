@@ -1,4 +1,4 @@
-import { db } from "../firebaseConfig.js";
+import { db, auth } from "../firebaseConfig.js";
 import {
   collection,
   addDoc,
@@ -10,39 +10,57 @@ import {
   deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+import {
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
 const nome = document.getElementById("nome");
+const categoria = document.getElementById("categoria");
+const marca = document.getElementById("marca");
 const tamanho = document.getElementById("tamanho");
 const quantidade = document.getElementById("quantidade");
 const lista = document.getElementById("lista");
 const btnSalvar = document.getElementById("btnSalvar");
 const btnCancelar = document.getElementById("btnCancelar");
+const btnLogout = document.getElementById("btnLogout");
 
 let editandoId = null;
 
-// SALVAR ou EDITAR
+// LOGOUT
+btnLogout.addEventListener("click", async () => {
+  await signOut(auth);
+  window.location.href = "index.html";
+});
+
+// SALVAR / EDITAR
 btnSalvar.addEventListener("click", async () => {
-  if (!nome.value || !tamanho.value || quantidade.value <= 0) {
-    alert("Preencha corretamente. Estoque não pode ser zero.");
+  if (
+    !nome.value ||
+    !categoria.value ||
+    !marca.value ||
+    !tamanho.value ||
+    quantidade.value <= 0
+  ) {
+    alert("Preencha todos os campos. Estoque não pode ser zero.");
     return;
   }
 
-  if (editandoId) {
-    // EDITAR
-    await updateDoc(doc(db, "produtos", editandoId), {
-      nome: nome.value,
-      tamanho: tamanho.value,
-      quantidade: Number(quantidade.value)
-    });
+  const dados = {
+    nome: nome.value,
+    categoria: categoria.value,
+    marca: marca.value,
+    tamanho: tamanho.value,
+    quantidade: Number(quantidade.value)
+  };
 
+  if (editandoId) {
+    await updateDoc(doc(db, "produtos", editandoId), dados);
     editandoId = null;
     btnSalvar.textContent = "Salvar";
     btnCancelar.style.display = "none";
   } else {
-    // NOVO
     await addDoc(collection(db, "produtos"), {
-      nome: nome.value,
-      tamanho: tamanho.value,
-      quantidade: Number(quantidade.value),
+      ...dados,
       criadoEm: new Date()
     });
   }
@@ -50,7 +68,7 @@ btnSalvar.addEventListener("click", async () => {
   limparFormulario();
 });
 
-// CANCELAR EDIÇÃO
+// CANCELAR
 btnCancelar.addEventListener("click", () => {
   limparFormulario();
   editandoId = null;
@@ -58,7 +76,7 @@ btnCancelar.addEventListener("click", () => {
   btnCancelar.style.display = "none";
 });
 
-// LISTAGEM EM TEMPO REAL
+// LISTAGEM
 const q = query(collection(db, "produtos"), orderBy("criadoEm"));
 
 onSnapshot(q, snapshot => {
@@ -70,9 +88,13 @@ onSnapshot(q, snapshot => {
 
     const li = document.createElement("li");
     li.innerHTML = `
-      ${p.nome} | ${p.tamanho} | Qtde: ${p.quantidade}
-      <button data-id="${id}" class="editar">Editar</button>
-      <button data-id="${id}" class="excluir">Excluir</button>
+      <strong>${p.nome}</strong><br>
+      Categoria: ${p.categoria}<br>
+      Marca: ${p.marca}<br>
+      Tamanho: ${p.tamanho} | Qtde: ${p.quantidade}
+      <br>
+      <button class="editar" data-id="${id}">Editar</button>
+      <button class="excluir" data-id="${id}">Excluir</button>
     `;
 
     lista.appendChild(li);
@@ -81,7 +103,7 @@ onSnapshot(q, snapshot => {
   ativarBotoes();
 });
 
-// ATIVAR EDITAR / EXCLUIR
+// BOTÕES
 function ativarBotoes() {
   document.querySelectorAll(".editar").forEach(btn => {
     btn.onclick = () => carregarEdicao(btn.dataset.id);
@@ -92,11 +114,13 @@ function ativarBotoes() {
   });
 }
 
-// CARREGAR PRODUTO PARA EDIÇÃO
+// EDITAR
 function carregarEdicao(id) {
   onSnapshot(doc(db, "produtos", id), snap => {
     const p = snap.data();
     nome.value = p.nome;
+    categoria.value = p.categoria;
+    marca.value = p.marca;
     tamanho.value = p.tamanho;
     quantidade.value = p.quantidade;
 
@@ -106,15 +130,17 @@ function carregarEdicao(id) {
   });
 }
 
-// EXCLUIR PRODUTO
+// EXCLUIR
 async function excluirProduto(id) {
   if (!confirm("Deseja excluir este produto?")) return;
   await deleteDoc(doc(db, "produtos", id));
 }
 
-// LIMPAR FORMULÁRIO
+// LIMPAR
 function limparFormulario() {
   nome.value = "";
+  categoria.value = "";
+  marca.value = "";
   tamanho.value = "";
   quantidade.value = "";
 }

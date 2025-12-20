@@ -2,14 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Estoque | Loja de Roupas</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Estoque</title>
 </head>
 <body>
 
-<h2>Cadastro de Produto</h2>
+<button id="btnLogout">Sair</button>
+
+<h2>Cadastro / Edição de Produto</h2>
 
 <input id="nome" placeholder="Nome do produto">
+
+<select id="categoria">
+  <option value="">Categoria</option>
+  <option>Camisa Polo</option>
+  <option>Regata</option>
+  <option>Manga Longa</option>
+  <option>Calça</option>
+  <option>Bermuda</option>
+</select>
+
+<input id="marca" placeholder="Marca">
 
 <select id="tamanho">
   <option value="">Tamanho</option>
@@ -22,11 +34,10 @@
 <input id="quantidade" type="number" placeholder="Quantidade">
 
 <button id="btnSalvar">Salvar</button>
-<button id="btnCancelar" style="display: none;">Cancelar</button>
+<button id="btnCancelar" style="display:none;">Cancelar</button>
 
 <hr>
 
-<h3>Estoque Atual</h3>
 <ul id="lista"></ul>
 
 <script type="module" src="js/produtos.js"></script>
