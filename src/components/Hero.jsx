@@ -1,3 +1,4 @@
+
 import "./Hero.css";
 
 function Hero() {
@@ -7,18 +8,19 @@ function Hero() {
       <div className="hero-content">
 
         <span className="hero-label">
-          NOVA COLEÇÃO
+          HYPERC • MODA MASCULINA
         </span>
 
         <h1>
-          Vista seu estilo.
+          Vista sua atitude.
           <br />
-          Viva sua essência.
+          Marque seu estilo.
         </h1>
 
         <p>
-          Descubra peças escolhidas para
-          combinar com você.
+          Mais que roupas, uma expressão da sua personalidade.
+          Descubra peças que combinam com seu estilo e acompanham
+          você em todos os momentos.
         </p>
 
         <a href="#novidades" className="hero-button">
@@ -26,12 +28,29 @@ function Hero() {
           <span>→</span>
         </a>
 
+        <div className="hero-highlight">
+          <span className="hero-highlight-line"></span>
+          <span>SEU ESTILO. SUA IDENTIDADE.</span>
+        </div>
+
       </div>
 
       <div className="hero-image">
 
         <div className="hero-image-placeholder">
-          <span>IMAGEM DA COLEÇÃO</span>
+          <div className="hero-image-overlay">
+            <span className="hero-image-small">
+              HYPERC COLLECTION
+            </span>
+
+            <strong>
+              BE<br />YOURSELF.
+            </strong>
+
+            <span className="hero-image-bottom">
+              ESTILO SEM LIMITES
+            </span>
+          </div>
         </div>
 
       </div>

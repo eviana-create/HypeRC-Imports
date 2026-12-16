@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useEffect, useState } from "react";
 
 const CarrinhoContext = createContext();
@@ -6,113 +7,139 @@ export function CarrinhoProvider({ children }) {
   const [itens, setItens] = useState(() => {
     try {
       const carrinhoSalvo = localStorage.getItem("carrinho");
-
-      return carrinhoSalvo
-        ? JSON.parse(carrinhoSalvo)
-        : [];
+      return carrinhoSalvo ? JSON.parse(carrinhoSalvo) : [];
     } catch {
       return [];
     }
   });
 
   useEffect(() => {
-    localStorage.setItem(
-      "carrinho",
-      JSON.stringify(itens)
-    );
+    try {
+      localStorage.setItem("carrinho", JSON.stringify(itens));
+    } catch (erro) {
+      console.error("Não foi possível salvar o carrinho:", erro);
+    }
   }, [itens]);
 
-  const adicionarItem = ({
-    produto,
-    tamanho,
-    cor,
-    quantidade,
-  }) => {
-    const estoqueDisponivel =
-      produto.estoque?.[tamanho] || 0;
+  // Obtém o estoque conforme o tamanho ou o estoque geral do produto.
+  const obterEstoque = (produto, tamanho) => {
+    const estoque = produto.estoque;
 
-    if (estoqueDisponivel <= 0) {
-      alert("Este tamanho está esgotado.");
+    let quantidadeEstoque;
+
+    if (tamanho) {
+      quantidadeEstoque = estoque?.[tamanho];
+    } else if (typeof estoque === "number") {
+      quantidadeEstoque = estoque;
+    } else if (estoque && typeof estoque === "object") {
+      quantidadeEstoque =
+        estoque.geral ?? estoque.quantidade ?? estoque.unico;
+    }
+
+    const numero = Number(quantidadeEstoque);
+
+    return Number.isFinite(numero) && numero > 0 ? numero : 0;
+  };
+
+  const adicionarItem = ({ produto, tamanho, cor, quantidade }) => {
+    if (!produto?.id) {
+      alert("Não foi possível identificar este produto.");
       return false;
     }
 
-    setItens((itensAtuais) => {
-      const itemExistente = itensAtuais.find(
-        (item) =>
-          item.produtoId === produto.id &&
-          item.tamanho === tamanho &&
-          item.cor === cor
-      );
+    if (produto.tamanhos?.length > 0 && !tamanho) {
+      alert("Selecione um tamanho.");
+      return false;
+    }
 
-      if (itemExistente) {
-        const novaQuantidade =
-          itemExistente.quantidade + quantidade;
+    if (produto.cores?.length > 0 && !cor) {
+      alert("Selecione uma cor.");
+      return false;
+    }
 
-        if (novaQuantidade > estoqueDisponivel) {
-          alert(
-            `Você pode adicionar no máximo ${estoqueDisponivel} unidade${
-              estoqueDisponivel === 1 ? "" : "s"
-            } deste tamanho.`
-          );
+    const quantidadeSolicitada = Number(quantidade);
 
-          return itensAtuais;
-        }
+    if (
+      !Number.isInteger(quantidadeSolicitada) ||
+      quantidadeSolicitada < 1
+    ) {
+      alert("Informe uma quantidade válida.");
+      return false;
+    }
 
-        return itensAtuais.map((item) =>
-          item.id === itemExistente.id
-            ? {
-                ...item,
-                quantidade: novaQuantidade,
-              }
-            : item
+    const estoqueDisponivel = obterEstoque(produto, tamanho);
+
+    if (estoqueDisponivel <= 0) {
+      alert("Este produto ou tamanho está esgotado.");
+      return false;
+    }
+
+    const itemExistente = itens.find(
+      (item) =>
+        item.produtoId === produto.id &&
+        item.tamanho === tamanho &&
+        item.cor === cor
+    );
+
+    if (itemExistente) {
+      const novaQuantidade =
+        itemExistente.quantidade + quantidadeSolicitada;
+
+      if (novaQuantidade > estoqueDisponivel) {
+        alert(
+          `Você já possui ${itemExistente.quantidade} unidade(s) no carrinho. O estoque disponível é de ${estoqueDisponivel}.`
         );
+        return false;
       }
 
-      const quantidadeFinal = Math.min(
-        quantidade,
-        estoqueDisponivel
+      const novosItens = itens.map((item) =>
+        item.id === itemExistente.id
+          ? { ...item, quantidade: novaQuantidade, estoqueDisponivel }
+          : item
       );
 
-      return [
-        ...itensAtuais,
-        {
-          id: `${produto.id}-${tamanho}-${cor}`,
-          produtoId: produto.id,
-          nome: produto.nome,
-          imagem: produto.imagens?.[0],
-          preco:
-            produto.precoPromocional ||
-            produto.preco,
-          tamanho,
-          cor,
-          quantidade: quantidadeFinal,
-          estoqueDisponivel,
-        },
-      ];
-    });
+      setItens(novosItens);
+      return true;
+    }
 
+    if (quantidadeSolicitada > estoqueDisponivel) {
+      alert(
+        `Temos apenas ${estoqueDisponivel} unidade(s) disponível(is) deste produto.`
+      );
+      return false;
+    }
+
+    const precoFinal =
+      produto.precoPromocional ?? produto.preco;
+
+    const novoItem = {
+      id: `${produto.id}-${tamanho || "unico"}-${cor || "sem-cor"}`,
+      produtoId: produto.id,
+      nome: produto.nome,
+      imagem: produto.imagens?.[0] || produto.imagem || "",
+      preco: Number(precoFinal),
+      tamanho: tamanho || null,
+      cor: cor || null,
+      quantidade: quantidadeSolicitada,
+      estoqueDisponivel,
+    };
+
+    setItens([...itens, novoItem]);
     return true;
   };
 
   const removerItem = (id) => {
     setItens((itensAtuais) =>
-      itensAtuais.filter(
-        (item) => item.id !== id
-      )
+      itensAtuais.filter((item) => item.id !== id)
     );
   };
 
   const aumentarQuantidade = (id) => {
     setItens((itensAtuais) =>
       itensAtuais.map((item) => {
-        if (item.id !== id) {
-          return item;
-        }
+        if (item.id !== id) return item;
 
-        if (
-          item.quantidade >=
-          item.estoqueDisponivel
-        ) {
+        if (item.quantidade >= item.estoqueDisponivel) {
           return item;
         }
 
@@ -129,33 +156,22 @@ export function CarrinhoProvider({ children }) {
       itensAtuais
         .map((item) =>
           item.id === id
-            ? {
-                ...item,
-                quantidade:
-                  item.quantidade - 1,
-              }
+            ? { ...item, quantidade: item.quantidade - 1 }
             : item
         )
-        .filter(
-          (item) => item.quantidade > 0
-        )
+        .filter((item) => item.quantidade > 0)
     );
   };
 
-  const limparCarrinho = () => {
-    setItens([]);
-  };
+  const limparCarrinho = () => setItens([]);
 
   const quantidadeTotal = itens.reduce(
-    (total, item) =>
-      total + item.quantidade,
+    (total, item) => total + item.quantidade,
     0
   );
 
   const subtotal = itens.reduce(
-    (total, item) =>
-      total +
-      item.preco * item.quantidade,
+    (total, item) => total + item.preco * item.quantidade,
     0
   );
 

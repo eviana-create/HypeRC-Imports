@@ -1,6 +1,9 @@
+
 import "./Footer.css";
 
 function Footer() {
+  const whatsapp = "https://wa.me/5511933565305";
+
   return (
     <footer className="footer">
 
@@ -11,16 +14,27 @@ function Footer() {
         <div className="footer-brand">
 
           <a href="/" className="footer-logo">
-            VITRINE
+            <img
+              src="/image/logo-hyperc.png"
+              alt="HYPERC — Urban, Sport, Lifestyle"
+              className="footer-logo-image"
+            />
           </a>
 
           <p>
-            Estilo, personalidade e peças escolhidas
-            para acompanhar você em todos os momentos.
+            URBAN. SPORT. LIFESTYLE.
+            <br />
+            Estilo, atitude e personalidade
+            para quem cria suas próprias regras.
           </p>
 
-          <a href="#instagram" className="footer-instagram">
-            Instagram ↗
+          <a
+            href="https://www.instagram.com/hyperc_imports/"
+            className="footer-instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram <span>↗</span>
           </a>
 
         </div>
@@ -29,15 +43,13 @@ function Footer() {
 
         <div className="footer-column">
 
-          <h3>
-            Navegação
-          </h3>
+          <h3>NAVEGAÇÃO</h3>
 
           <a href="/">Início</a>
-          <a href="#categorias">Categorias</a>
-          <a href="#novidades">Novidades</a>
-          <a href="#ofertas">Ofertas</a>
-          <a href="#instagram">Instagram</a>
+          <a href="/loja">Todos os produtos</a>
+          <a href="/#categorias">Categorias</a>
+          <a href="/#novidades">Novidades</a>
+          <a href="/#ofertas">Ofertas</a>
 
         </div>
 
@@ -45,14 +57,39 @@ function Footer() {
 
         <div className="footer-column">
 
-          <h3>
-            Atendimento
-          </h3>
+          <h3>ATENDIMENTO</h3>
 
-          <a href="#contato">Fale conosco</a>
-          <a href="#contato">WhatsApp</a>
-          <a href="#contato">Dúvidas frequentes</a>
-          <a href="#contato">Trocas e devoluções</a>
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Fale conosco
+          </a>
+
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Dúvidas e informações
+          </a>
+
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Trocas e devoluções
+          </a>
 
         </div>
 
@@ -60,47 +97,55 @@ function Footer() {
 
         <div className="footer-column footer-contact">
 
-          <h3>
-            Entre em contato
-          </h3>
+          <h3>FALE COM A HYPERC</h3>
 
           <p>
-            Segunda a sexta
+            Precisa de ajuda?
             <br />
-            09:00 às 18:00
+            Estamos à disposição para atender você.
           </p>
 
-          <a href="mailto:contato@vitrine.com">
-            contato@vitrine.com
+          <a
+            className="footer-whatsapp"
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>WhatsApp</span>
+            <strong>(11) 93356-5305 ↗</strong>
           </a>
 
-          <a href="https://wa.me/5500000000000">
-            WhatsApp ↗
-          </a>
+          <span className="footer-contact-label">
+            ATENDIMENTO DIRETO
+          </span>
 
         </div>
 
       </div>
 
-      {/* RODAPÉ INFERIOR */}
+      {/* ASSINATURA INFERIOR */}
 
       <div className="footer-bottom">
 
         <span>
-          © 2026 VITRINE. Todos os direitos reservados.
+          © 2026 HYPERC. Todos os direitos reservados.
         </span>
 
         <div className="footer-legal">
 
-          <a href="#privacidade">
-            Política de privacidade
+          <a href="/#privacidade">
+            Privacidade
           </a>
 
-          <a href="#termos">
+          <a href="/#termos">
             Termos de uso
           </a>
 
         </div>
+
+        <span className="footer-signature">
+          URBAN • SPORT • LIFESTYLE
+        </span>
 
       </div>
 

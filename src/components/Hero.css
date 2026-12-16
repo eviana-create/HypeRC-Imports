@@ -11,6 +11,7 @@
   gap: 50px;
 
   align-items: center;
+  color: #ffffff;
 }
 
 /* CONTEÚDO */
@@ -29,7 +30,7 @@
 
   letter-spacing: 3px;
 
-  color: #777;
+  color: #ffffff;
 }
 
 .hero h1 {
@@ -42,7 +43,7 @@
 
   font-weight: 500;
 
-  color: #151515;
+  color: #048ce7;
 }
 
 .hero p {
@@ -53,7 +54,7 @@
   font-size: 16px;
   line-height: 1.7;
 
-  color: #666;
+  color: #ffffff;
 }
 
 /* BOTÃO */
@@ -126,7 +127,7 @@
 
   letter-spacing: 3px;
 
-  color: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.35);
 }
 
 /* TABLET */

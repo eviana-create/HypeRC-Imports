@@ -1,20 +1,32 @@
+
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { getAnalytics, isSupported } from "firebase/analytics";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB_AkHKAYLL10lgom68FarOA_-cpVCRlYU",
-  authDomain: "diva-vitoria-fashion.firebaseapp.com",
-  projectId: "diva-vitoria-fashion",
-  storageBucket: "diva-vitoria-fashion.firebasestorage.app",
-  messagingSenderId: "1094840046675",
-  appId: "1:1094840046675:web:53961a6340c54ce3e162a6",
-  measurementId: "G-WSL4JZ9D5B"
+  apiKey: "AIzaSyCJ_tJJXthDsaxt0M6kdo-pqC-mcnXADLU",
+  authDomain: "hyperc-imports.firebaseapp.com",
+  projectId: "hyperc-imports",
+  storageBucket: "hyperc-imports.firebasestorage.app",
+  messagingSenderId: "584347397812",
+  appId: "1:584347397812:web:299f8923bec9d094e831e1",
+  measurementId: "G-CXQSTJNVT1"
 };
 
 const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+
+if (typeof window !== "undefined") {
+  isSupported()
+    .then((suportado) => {
+      if (suportado) getAnalytics(app);
+    })
+    .catch((erro) => {
+      console.warn("Analytics indisponível:", erro);
+    });
+}
 
 export default app;

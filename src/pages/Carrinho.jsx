@@ -1,9 +1,10 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
-  collection,
-  getDocs,
+  doc,
+  getDoc,
 } from "firebase/firestore";
 
 import { db } from "../firebase/firebaseConfig";
@@ -12,9 +13,14 @@ import { useCarrinho } from "../context/CarrinhoContext";
 
 import "./Carrinho.css";
 
-function formatarPreco(valor) {
-  return `R$ ${Number(valor).toFixed(2).replace(".", ",")}`;
-}
+const formatarPreco = (valor) => {
+  const numero = Number(valor);
+
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(Number.isFinite(numero) ? numero : 0);
+};
 
 function Carrinho() {
   const navigate = useNavigate();
@@ -30,27 +36,17 @@ function Carrinho() {
   } = useCarrinho();
 
   const [coresAbertas, setCoresAbertas] = useState({});
-  const [produtosFirebase, setProdutosFirebase] =
-    useState({});
+  const [produtosFirebase, setProdutosFirebase] = useState({});
 
-  /*
-    IDs dos produtos que realmente estão no carrinho.
-
-    Usamos uma string para que o useEffect só faça
-    uma nova busca quando os produtos do carrinho
-    mudarem, e não a cada alteração de quantidade.
-  */
+  // Identifica os produtos únicos presentes no carrinho.
   const idsDosProdutos = [
-    ...new Set(
-      itens.map((item) => item.produtoId)
-    ),
+    ...new Set(itens.map((item) => item.produtoId).filter(Boolean)),
   ].join("|");
 
-  /*
-    Busca no Firebase somente os produtos que
-    estão presentes no carrinho.
-  */
+  // Busca somente os documentos dos produtos do carrinho.
   useEffect(() => {
+    let ativo = true;
+
     async function carregarProdutos() {
       if (!idsDosProdutos) {
         setProdutosFirebase({});
@@ -58,24 +54,22 @@ function Carrinho() {
       }
 
       try {
-        const snapshot = await getDocs(
-          collection(db, "produtos")
+        const ids = idsDosProdutos.split("|");
+
+        const documentos = await Promise.all(
+          ids.map((id) => getDoc(doc(db, "produtos", id)))
         );
+
+        if (!ativo) return;
 
         const produtos = {};
 
-        snapshot.docs.forEach((documento) => {
-          const produto = {
-            id: documento.id,
-            ...documento.data(),
-          };
-
-          if (
-            idsDosProdutos
-              .split("|")
-              .includes(produto.id)
-          ) {
-            produtos[produto.id] = produto;
+        documentos.forEach((documento) => {
+          if (documento.exists()) {
+            produtos[documento.id] = {
+              id: documento.id,
+              ...documento.data(),
+            };
           }
         });
 
@@ -85,10 +79,18 @@ function Carrinho() {
           "Erro ao carregar produtos do carrinho:",
           error
         );
+
+        if (ativo) {
+          setProdutosFirebase({});
+        }
       }
     }
 
     carregarProdutos();
+
+    return () => {
+      ativo = false;
+    };
   }, [idsDosProdutos]);
 
   const alternarCores = (itemId) => {
@@ -99,17 +101,14 @@ function Carrinho() {
   };
 
   const adicionarOutraCor = (item, cor) => {
-    const produto =
-      produtosFirebase[item.produtoId];
+    const produto = produtosFirebase[item.produtoId];
 
     if (!produto) {
-      alert("Produto não encontrado.");
+      alert("Não foi possível carregar os dados deste produto.");
       return;
     }
 
-    if (cor === item.cor) {
-      return;
-    }
+    if (cor === item.cor) return;
 
     const adicionado = adicionarItem({
       produto,
@@ -126,6 +125,10 @@ function Carrinho() {
     }
   };
 
+  const continuarComprando = () => {
+    navigate("/loja");
+  };
+
   if (itens.length === 0) {
     return (
       <main className="carrinho-page">
@@ -134,9 +137,7 @@ function Carrinho() {
             SEU CARRINHO
           </span>
 
-          <h1>
-            Seu carrinho está vazio.
-          </h1>
+          <h1>Seu carrinho está vazio.</h1>
 
           <p>
             Encontre suas peças favoritas
@@ -144,7 +145,8 @@ function Carrinho() {
           </p>
 
           <button
-            onClick={() => navigate("/loja")}
+            type="button"
+            onClick={continuarComprando}
           >
             CONTINUAR COMPRANDO
           </button>
@@ -161,12 +163,11 @@ function Carrinho() {
             SEU CARRINHO
           </span>
 
-          <h1>
-            Suas escolhas.
-          </h1>
+          <h1>Suas escolhas.</h1>
         </div>
 
         <button
+          type="button"
           className="limpar-carrinho"
           onClick={limparCarrinho}
         >
@@ -178,7 +179,8 @@ function Carrinho() {
         <div className="carrinho-itens">
           {itens.map((item) => {
             const totalItem =
-              item.preco * item.quantidade;
+              Number(item.preco || 0) *
+              Number(item.quantidade || 0);
 
             const produto =
               produtosFirebase[item.produtoId];
@@ -188,13 +190,11 @@ function Carrinho() {
                 ? produto.cores
                 : [];
 
-            const outrasCores =
-              coresDisponiveis.filter(
-                (cor) => cor.nome !== item.cor
-              );
+            const outrasCores = coresDisponiveis.filter(
+              (cor) => cor.nome !== item.cor
+            );
 
-            const seletorAberto =
-              coresAbertas[item.id];
+            const seletorAberto = coresAbertas[item.id];
 
             return (
               <article
@@ -202,10 +202,18 @@ function Carrinho() {
                 key={item.id}
               >
                 <div className="carrinho-item-imagem">
-                  <img
-                    src={item.imagem}
-                    alt={item.nome}
-                  />
+                  {item.imagem ? (
+                    <img
+                      src={item.imagem}
+                      alt={item.nome}
+                      loading="lazy"
+                      onError={(evento) => {
+                        evento.currentTarget.style.display = "none";
+                      }}
+                    />
+                  ) : (
+                    <span>HYPERC</span>
+                  )}
                 </div>
 
                 <div className="carrinho-item-info">
@@ -213,23 +221,17 @@ function Carrinho() {
                     Produto
                   </span>
 
-                  <h2>
-                    {item.nome}
-                  </h2>
+                  <h2>{item.nome}</h2>
 
                   <div className="carrinho-item-detalhes">
                     <span>
                       Cor:{" "}
-                      <strong>
-                        {item.cor}
-                      </strong>
+                      <strong>{item.cor || "Não informada"}</strong>
                     </span>
 
                     <span>
                       Tamanho:{" "}
-                      <strong>
-                        {item.tamanho}
-                      </strong>
+                      <strong>{item.tamanho || "Único"}</strong>
                     </span>
                   </div>
 
@@ -238,9 +240,7 @@ function Carrinho() {
                       <button
                         type="button"
                         className="outra-cor-toggle"
-                        onClick={() =>
-                          alternarCores(item.id)
-                        }
+                        onClick={() => alternarCores(item.id)}
                       >
                         <span>
                           {seletorAberto
@@ -266,33 +266,25 @@ function Carrinho() {
                           </span>
 
                           <div className="outras-cores-lista">
-                            {outrasCores.map(
-                              (cor) => (
-                                <button
-                                  type="button"
-                                  key={cor.nome}
-                                  className="outra-cor-opcao"
-                                  onClick={() =>
-                                    adicionarOutraCor(
-                                      item,
-                                      cor.nome
-                                    )
-                                  }
-                                >
-                                  <span
-                                    className="outra-cor-circulo"
-                                    style={{
-                                      backgroundColor:
-                                        cor.codigo,
-                                    }}
-                                  />
+                            {outrasCores.map((cor) => (
+                              <button
+                                type="button"
+                                key={cor.nome}
+                                className="outra-cor-opcao"
+                                onClick={() =>
+                                  adicionarOutraCor(item, cor.nome)
+                                }
+                              >
+                                <span
+                                  className="outra-cor-circulo"
+                                  style={{
+                                    backgroundColor: cor.codigo,
+                                  }}
+                                />
 
-                                  <span>
-                                    {cor.nome}
-                                  </span>
-                                </button>
-                              )
-                            )}
+                                <span>{cor.nome}</span>
+                              </button>
+                            ))}
                           </div>
                         </div>
                       )}
@@ -306,26 +298,18 @@ function Carrinho() {
                   <div className="carrinho-item-acoes">
                     <div className="carrinho-quantidade">
                       <button
-                        onClick={() =>
-                          diminuirQuantidade(
-                            item.id
-                          )
-                        }
+                        type="button"
+                        onClick={() => diminuirQuantidade(item.id)}
                         aria-label="Diminuir quantidade"
                       >
                         −
                       </button>
 
-                      <span>
-                        {item.quantidade}
-                      </span>
+                      <span>{item.quantidade}</span>
 
                       <button
-                        onClick={() =>
-                          aumentarQuantidade(
-                            item.id
-                          )
-                        }
+                        type="button"
+                        onClick={() => aumentarQuantidade(item.id)}
                         aria-label="Aumentar quantidade"
                       >
                         +
@@ -333,10 +317,9 @@ function Carrinho() {
                     </div>
 
                     <button
+                      type="button"
                       className="remover-item"
-                      onClick={() =>
-                        removerItem(item.id)
-                      }
+                      onClick={() => removerItem(item.id)}
                     >
                       Remover
                     </button>
@@ -359,41 +342,33 @@ function Carrinho() {
           <div className="resumo-linha">
             <span>Subtotal</span>
 
-            <strong>
-              {formatarPreco(subtotal)}
-            </strong>
+            <strong>{formatarPreco(subtotal)}</strong>
           </div>
 
           <div className="resumo-linha">
             <span>Entrega</span>
 
-            <span>
-              Calculada no checkout
-            </span>
+            <span>Calculada no checkout</span>
           </div>
 
           <div className="resumo-total">
             <span>Total</span>
 
-            <strong>
-              {formatarPreco(subtotal)}
-            </strong>
+            <strong>{formatarPreco(subtotal)}</strong>
           </div>
 
           <button
+            type="button"
             className="finalizar-compra"
-            onClick={() =>
-              navigate("/checkout")
-            }
+            onClick={() => navigate("/checkout")}
           >
             FINALIZAR COMPRA
           </button>
 
           <button
+            type="button"
             className="continuar-comprando"
-            onClick={() =>
-              navigate("/loja")
-            }
+            onClick={continuarComprando}
           >
             ← Continuar comprando
           </button>

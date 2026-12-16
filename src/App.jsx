@@ -1,5 +1,5 @@
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   useLocation,
@@ -68,7 +68,7 @@ function Home() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <CarrinhoProvider>
         <ScrollToTop />
 
@@ -140,7 +140,7 @@ function App() {
 
         </Routes>
       </CarrinhoProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

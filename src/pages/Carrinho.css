@@ -450,3 +450,141 @@
   border-radius: 50%;
   flex-shrink: 0;
 }
+
+/* ========================================
+   HYPERC — IDENTIDADE VISUAL DO CARRINHO
+======================================== */
+
+.carrinho-page {
+  color: #f4f7fb;
+}
+
+.carrinho-header {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.carrinho-label,
+.resumo-label {
+  color: #00c8ff;
+}
+
+.carrinho-header h1,
+.carrinho-item-info h2,
+.carrinho-item-preco,
+.carrinho-item-total,
+.resumo-linha strong,
+.resumo-total {
+  color: #f4f7fb;
+}
+
+.limpar-carrinho {
+  color: #8994a8;
+  border-color: #526078;
+}
+
+.limpar-carrinho:hover,
+.remover-item:hover,
+.continuar-comprando:hover {
+  color: #00c8ff;
+  border-color: #00c8ff;
+}
+
+.carrinho-item {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.carrinho-item-imagem {
+  background: #18243a;
+}
+
+.carrinho-item-categoria,
+.carrinho-item-detalhes,
+.carrinho-item-detalhes strong,
+.remover-item,
+.continuar-comprando {
+  color: #aab5c7;
+}
+
+.carrinho-quantidade button {
+  border-color: #34425a;
+  background: #111a2c;
+  color: #f4f7fb;
+}
+
+.carrinho-quantidade button:hover {
+  border-color: #00c8ff;
+  color: #00c8ff;
+}
+
+.carrinho-quantidade span {
+  color: #f4f7fb;
+}
+
+.carrinho-resumo {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #111a2c;
+}
+
+.resumo-linha {
+  color: #aab5c7;
+}
+
+.resumo-total {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.resumo-total strong {
+  color: #00c8ff;
+}
+
+.finalizar-compra,
+.carrinho-vazio button {
+  background: #00c8ff;
+  color: #07111f;
+  font-weight: 800;
+}
+
+.finalizar-compra:hover,
+.carrinho-vazio button:hover {
+  background: #38d8ff;
+}
+
+.carrinho-vazio h1 {
+  color: #f4f7fb;
+}
+
+.carrinho-vazio p {
+  color: #aab5c7;
+}
+
+/* OUTRAS CORES */
+
+.outra-cor-toggle {
+  color: #aab5c7;
+  border-color: #526078;
+}
+
+.outra-cor-toggle:hover {
+  color: #00c8ff;
+  border-color: #00c8ff;
+}
+
+.outras-cores {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #111a2c;
+}
+
+.outras-cores-label {
+  color: #8994a8;
+}
+
+.outra-cor-opcao {
+  border-color: #34425a;
+  background: #18243a;
+  color: #f4f7fb;
+}
+
+.outra-cor-opcao:hover {
+  border-color: #00c8ff;
+  background: #1d3048;
+}

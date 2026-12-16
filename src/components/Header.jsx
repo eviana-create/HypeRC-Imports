@@ -61,16 +61,19 @@ function Header() {
           <span></span>
         </button>
 
-        {/* LOGO */}
+        {/* LOGO HYPERC */}
 
         <button
           type="button"
           className="logo"
           onClick={voltarAoTopo}
+          aria-label="HYPERC - Página inicial"
         >
-          DIVA VITORIA
-          <br />
-          FASHION
+          <img
+          src={`${import.meta.env.BASE_URL}image/logo-hyperc.png`}
+          alt="HYPERC"
+          className="logo-image"
+        />
         </button>
 
         {/* MENU DESKTOP */}

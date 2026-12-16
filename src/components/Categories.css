@@ -1,52 +1,49 @@
+
+/* ========================================
+   HYPERC — CATEGORIAS
+======================================== */
+
 .categories {
   width: 100%;
   max-width: 1400px;
-
   margin: 0 auto;
-
   padding: 90px 32px;
+  color: #f4f7fb;
 }
 
 /* CABEÇALHO */
 
 .categories-header {
   text-align: center;
-
   margin-bottom: 45px;
 }
 
 .categories-header > span {
   display: block;
-
   margin-bottom: 12px;
 
   font-size: 10px;
-  font-weight: 600;
-
+  font-weight: 800;
   letter-spacing: 3px;
 
-  color: #777;
+  color: #00c8ff;
 }
 
 .categories-header h2 {
   margin: 0;
 
   font-size: clamp(32px, 4vw, 46px);
-
-  font-weight: 500;
-
+  font-weight: 800;
   letter-spacing: -1.5px;
 
-  color: #171717;
+  color: #f4f7fb;
 }
 
 /* GRID */
 
 .categories-grid {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 18px;
 }
 
@@ -54,16 +51,14 @@
 
 .category-card {
   position: relative;
-
   display: block;
 
   height: 480px;
-
   overflow: hidden;
 
   text-decoration: none;
-
-  background: #ddd;
+  background: #111a2c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* IMAGEM */
@@ -73,7 +68,6 @@
   height: 100%;
 
   object-fit: cover;
-
   display: block;
 
   transition: transform 0.7s ease;
@@ -83,15 +77,13 @@
 
 .category-card::after {
   content: "";
-
   position: absolute;
-
   inset: 0;
 
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.65),
-    rgba(0, 0, 0, 0.05) 60%
+    rgba(0, 0, 0, 0.82),
+    rgba(0, 0, 0, 0.04) 70%
   );
 }
 
@@ -99,36 +91,34 @@
 
 .category-overlay {
   position: absolute;
-
   z-index: 2;
 
   left: 28px;
   right: 28px;
   bottom: 26px;
 
-  color: #fff;
+  color: #f4f7fb;
 }
 
 .category-overlay h3 {
   margin: 0;
 
   font-size: 28px;
-
-  font-weight: 500;
-
+  font-weight: 800;
   letter-spacing: -0.5px;
+
+  color: #ffffff;
 }
 
 .category-overlay span {
   display: block;
-
   margin-top: 8px;
 
   font-size: 12px;
-
   letter-spacing: 0.5px;
 
-  opacity: 0.85;
+  color: #e0e8f2;
+  opacity: 0.9;
 }
 
 /* HOVER */
@@ -144,7 +134,6 @@
 /* TABLET */
 
 @media (max-width: 900px) {
-
   .categories {
     padding: 70px 24px;
   }
@@ -161,13 +150,11 @@
   .category-overlay h3 {
     font-size: 23px;
   }
-
 }
 
 /* CELULAR */
 
 @media (max-width: 700px) {
-
   .categories {
     padding: 60px 16px;
   }
@@ -182,7 +169,6 @@
 
   .categories-grid {
     grid-template-columns: 1fr;
-
     gap: 14px;
   }
 
@@ -193,5 +179,4 @@
   .category-overlay h3 {
     font-size: 26px;
   }
-
 }

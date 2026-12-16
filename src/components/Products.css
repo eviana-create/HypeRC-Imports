@@ -1,72 +1,65 @@
+
+/* ========================================
+   HYPERC — PRODUTOS
+======================================== */
+
 .products {
   width: 100%;
   max-width: 1400px;
-
   margin: 0 auto;
-
   padding: 90px 32px;
+  color: #f4f7fb;
 }
 
 /* CABEÇALHO */
 
 .products-header {
   display: flex;
-
   align-items: flex-end;
   justify-content: space-between;
-
   margin-bottom: 40px;
 }
 
 .section-label {
   display: block;
-
   margin-bottom: 10px;
-
   font-size: 10px;
-  font-weight: 600;
-
+  font-weight: 700;
   letter-spacing: 3px;
-
-  color: #777;
+  color: #00c8ff;
 }
 
 .products-header h2 {
   margin: 0;
-
   font-size: clamp(34px, 4vw, 48px);
-
-  font-weight: 500;
-
+  font-weight: 800;
   letter-spacing: -1.5px;
-
-  color: #171717;
+  color: #f4f7fb;
 }
 
 /* VER TODOS */
 
 .view-all {
   display: flex;
-
   align-items: center;
-
   gap: 12px;
-
-  color: #111;
-
+  color: #00c8ff;
   text-decoration: none;
-
   font-size: 12px;
-
-  border-bottom: 1px solid #111;
-
+  font-weight: 700;
+  border-bottom: 1px solid #00c8ff;
   padding-bottom: 5px;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .view-all span {
   font-size: 16px;
-
   transition: transform 0.25s ease;
+}
+
+.view-all:hover {
+  color: #ffffff;
+  border-color: #ffffff;
 }
 
 .view-all:hover span {
@@ -77,36 +70,30 @@
 
 .products-grid {
   display: grid;
-
   grid-template-columns: repeat(4, 1fr);
-
   gap: 18px;
 }
 
 /* TABLET */
 
 @media (max-width: 1000px) {
-
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
-
     row-gap: 40px;
   }
-
 }
 
 /* CELULAR */
 
 @media (max-width: 700px) {
-
   .products {
     padding: 65px 16px;
   }
 
   .products-header {
     align-items: flex-end;
-
     margin-bottom: 28px;
+    gap: 12px;
   }
 
   .products-header h2 {
@@ -115,12 +102,61 @@
 
   .view-all {
     font-size: 11px;
+    white-space: nowrap;
   }
 
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
-
     gap: 14px;
   }
+}
 
+/* HYPERC — CABEÇALHO E ESTADOS DOS PRODUTOS */
+
+.products-header > div > p {
+  margin-top: 12px;
+  color: #aab5c7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.products-message {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: #f4f7fb;
+  background: #101a2b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.products-message h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.products-message p {
+  margin: 0;
+  color: #aab5c7;
+  font-size: 14px;
+}
+
+.products-loader {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(0, 200, 255, 0.2);
+  border-top-color: #00c8ff;
+  border-radius: 50%;
+  animation: hyperc-loading 0.8s linear infinite;
+}
+
+@keyframes hyperc-loading {
+  to {
+    transform: rotate(360deg);
+  }
 }

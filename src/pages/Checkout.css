@@ -414,3 +414,216 @@
 .cep-status.erro {
   color: #9a5c5c;
 }
+/* =========================================
+   OPÇÕES DESABILITADAS
+========================================= */
+
+.checkout-opcao.desabilitado,
+.checkout-pagamento.desabilitado {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+.checkout-opcao.desabilitado strong,
+.checkout-pagamento.desabilitado strong {
+  color: #777;
+}
+
+.checkout-opcao.desabilitado span,
+.checkout-pagamento.desabilitado span {
+  color: #999;
+}
+
+.checkout-pagamento small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #888;
+}
+
+.checkout-opcao:disabled,
+.checkout-pagamento:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   HYPERC — IDENTIDADE VISUAL DO CHECKOUT
+======================================== */
+
+.checkout-page {
+  color: #f4f7fb;
+}
+
+.checkout-header {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.checkout-voltar,
+.checkout-header p,
+.checkout-section-header p {
+  color: #aab5c7;
+}
+
+.checkout-voltar:hover {
+  color: #00c8ff;
+}
+
+.checkout-label {
+  color: #00c8ff;
+}
+
+.checkout-header h1,
+.checkout-section-header h2 {
+  color: #f4f7fb;
+}
+
+.checkout-section {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.checkout-section-header > span {
+  color: #00c8ff;
+}
+
+.checkout-campo span {
+  color: #aab5c7;
+}
+
+.checkout-campo input {
+  border-color: #34425a;
+  background: #111a2c;
+  color: #f4f7fb;
+}
+
+.checkout-campo input:focus {
+  border-color: #00c8ff;
+}
+
+.checkout-campo input::placeholder {
+  color: #77849a;
+}
+
+.checkout-opcao,
+.checkout-pagamento {
+  border-color: #34425a;
+  background: #111a2c;
+}
+
+.checkout-opcao:hover,
+.checkout-pagamento:hover {
+  border-color: #00c8ff;
+}
+
+.checkout-opcao.ativo,
+.checkout-pagamento.ativo {
+  border-color: #00c8ff;
+  background: #182c40;
+  box-shadow: 0 0 12px rgba(0, 200, 255, 0.08);
+}
+
+.checkout-opcao strong,
+.checkout-pagamento strong {
+  color: #f4f7fb;
+}
+
+.checkout-opcao span,
+.checkout-pagamento span {
+  color: #aab5c7;
+}
+
+.checkout-resumo {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #111a2c;
+}
+
+.checkout-resumo-itens {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.checkout-resumo-imagem {
+  background: #18243a;
+}
+
+.checkout-resumo-info strong,
+.checkout-resumo-item > strong {
+  color: #f4f7fb;
+}
+
+.checkout-resumo-info span,
+.checkout-resumo-linha {
+  color: #aab5c7;
+}
+
+.checkout-resumo-linha strong {
+  color: #f4f7fb;
+}
+
+.checkout-resumo-total {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f4f7fb;
+}
+
+.checkout-resumo-total strong {
+  color: #00c8ff;
+}
+
+.checkout-finalizar,
+.checkout-vazio button {
+  background: #00c8ff;
+  color: #07111f;
+  font-weight: 800;
+}
+
+.checkout-finalizar:hover,
+.checkout-vazio button:hover {
+  background: #38d8ff;
+}
+
+.checkout-seguranca {
+  color: #8994a8;
+}
+
+.checkout-vazio h1 {
+  color: #f4f7fb;
+}
+
+.checkout-vazio p {
+  color: #aab5c7;
+}
+
+/* CEP */
+
+.cep-status {
+  color: #aab5c7;
+}
+
+.cep-status.sucesso {
+  color: #48d9a0;
+}
+
+.cep-status.erro {
+  color: #ff8585;
+}
+
+/* OPÇÕES DESABILITADAS */
+
+.checkout-opcao.desabilitado,
+.checkout-pagamento.desabilitado,
+.checkout-opcao:disabled,
+.checkout-pagamento:disabled {
+  background: #0d1422;
+  opacity: 0.45;
+}
+
+.checkout-opcao.desabilitado strong,
+.checkout-pagamento.desabilitado strong {
+  color: #8994a8;
+}
+
+.checkout-opcao.desabilitado span,
+.checkout-pagamento.desabilitado span,
+.checkout-pagamento small {
+  color: #77849a;
+}

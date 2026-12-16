@@ -1,8 +1,10 @@
+
 .pedido-confirmado-page {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 70px 32px 100px;
+  color: #f5f7fa;
 }
 
 .pedido-confirmado {
@@ -10,65 +12,68 @@
 }
 
 .pedido-sucesso-icon {
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   margin: 0 auto 25px;
-  border: 1px solid #171717;
+  border: 1px solid #00c8ff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #171717;
-  font-size: 22px;
-  font-weight: 400;
+  color: #00c8ff;
+  font-size: 25px;
+  font-weight: 700;
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.12);
 }
 
 .pedido-label {
   display: block;
   margin-bottom: 15px;
-  color: #777;
+  color: #00c8ff;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 3px;
 }
 
 .pedido-confirmado h1 {
-  color: #171717;
-  font-size: clamp(42px, 6vw, 70px);
-  font-weight: 500;
+  color: #fff;
+  font-size: clamp(38px, 6vw, 66px);
+  font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -2.5px;
+  letter-spacing: -2px;
 }
 
 .pedido-mensagem {
   max-width: 520px;
   margin: 20px auto 0;
-  color: #777;
+  color: #a4adba;
   font-size: 13px;
   line-height: 1.8;
 }
 
 .pedido-numero {
   width: fit-content;
-  min-width: 190px;
+  min-width: 210px;
   margin: 35px auto 0;
-  padding: 17px 25px;
-  background: #f1f0ed;
+  padding: 20px 28px;
+  background: #111923;
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  border-radius: 6px;
 }
 
 .pedido-numero span {
   display: block;
-  margin-bottom: 7px;
-  color: #999;
-  font-size: 8px;
-  font-weight: 600;
+  margin-bottom: 8px;
+  color: #82909f;
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
 .pedido-numero strong {
-  color: #171717;
-  font-size: 18px;
-  font-weight: 600;
+  color: #00c8ff;
+  font-size: 21px;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
@@ -78,7 +83,7 @@
   gap: 50px;
   margin-top: 65px;
   padding-top: 45px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   text-align: left;
 }
 
@@ -94,17 +99,17 @@
 .pedido-detalhes-header span {
   display: block;
   margin-bottom: 8px;
-  color: #999;
+  color: #00c8ff;
   font-size: 9px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
 .pedido-detalhes-header h2 {
   margin: 0;
-  color: #171717;
-  font-size: 22px;
-  font-weight: 500;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
 }
 
 .pedido-itens {
@@ -118,7 +123,7 @@
   align-items: center;
   gap: 15px;
   padding: 16px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .pedido-item:first-child {
@@ -128,7 +133,8 @@
 .pedido-item-imagem {
   width: 70px;
   overflow: hidden;
-  background: #eee;
+  background: #151d28;
+  border-radius: 4px;
 }
 
 .pedido-item-imagem img {
@@ -141,30 +147,30 @@
 .pedido-item-info {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .pedido-item-info strong {
-  color: #222;
+  color: #f5f7fa;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .pedido-item-info span {
-  color: #888;
-  font-size: 9px;
+  color: #929eae;
+  font-size: 10px;
 }
 
 .pedido-item-preco {
-  color: #222;
-  font-size: 11px;
-  font-weight: 600;
+  color: #00c8ff;
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .pedido-sem-itens {
-  color: #888;
-  font-size: 11px;
+  color: #929eae;
+  font-size: 12px;
   line-height: 1.7;
 }
 
@@ -174,66 +180,68 @@
   justify-content: space-between;
   margin-top: 20px;
   padding-top: 20px;
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .pedido-total span {
-  color: #555;
-  font-size: 12px;
+  color: #a4adba;
+  font-size: 13px;
 }
 
 .pedido-total strong {
-  color: #171717;
-  font-size: 18px;
-  font-weight: 600;
+  color: #00c8ff;
+  font-size: 21px;
+  font-weight: 800;
 }
 
 .pedido-dados {
   padding: 28px;
-  background: #f1f0ed;
+  background: #111923;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
 }
 
 .pedido-dado {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .pedido-dado span {
-  color: #999;
-  font-size: 8px;
-  font-weight: 600;
+  color: #82909f;
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 .pedido-dado strong {
-  color: #222;
-  font-size: 11px;
-  font-weight: 500;
+  color: #f5f7fa;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .pedido-endereco {
   margin-top: 22px;
   padding-top: 20px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .pedido-endereco > span {
   display: block;
   margin-bottom: 10px;
-  color: #999;
-  font-size: 8px;
-  font-weight: 600;
+  color: #00c8ff;
+  font-size: 9px;
+  font-weight: 700;
   letter-spacing: 1.5px;
 }
 
 .pedido-endereco p {
   margin: 0;
-  color: #555;
-  font-size: 10px;
+  color: #a4adba;
+  font-size: 11px;
   line-height: 1.8;
 }
 
@@ -248,41 +256,40 @@
 .pedido-inicio {
   min-width: 210px;
   padding: 16px 25px;
+  border-radius: 4px;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: 1.2px;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .pedido-continuar {
-  border: none;
-  background: #111;
-  color: #fff;
+  border: 1px solid #00c8ff;
+  background: #00c8ff;
+  color: #06111a;
 }
 
 .pedido-continuar:hover {
-  background: #2b2b2b;
+  background: #fff;
+  border-color: #fff;
 }
 
 .pedido-inicio {
-  border: 1px solid #ddd;
+  border: 1px solid #344354;
   background: transparent;
-  color: #555;
+  color: #c5ced8;
 }
 
 .pedido-inicio:hover {
-  border-color: #111;
-  color: #111;
+  border-color: #00c8ff;
+  color: #00c8ff;
 }
 
 .pedido-observacao {
   margin-top: 25px;
-  color: #aaa;
-  font-size: 9px;
+  color: #788596;
+  font-size: 10px;
 }
 
 @media (max-width: 850px) {
@@ -303,8 +310,8 @@
   }
 
   .pedido-confirmado h1 {
-    font-size: 42px;
-    letter-spacing: -1.8px;
+    font-size: 40px;
+    letter-spacing: -1.5px;
   }
 
   .pedido-mensagem {
