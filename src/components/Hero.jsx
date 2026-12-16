@@ -2,11 +2,18 @@
 import "./Hero.css";
 
 function Hero() {
+  function irParaNovidades(event) {
+    event.preventDefault();
+
+    document.getElementById("novidades")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
   return (
     <section className="hero">
-
       <div className="hero-content">
-
         <span className="hero-label">
           HYPERC • MODA MASCULINA
         </span>
@@ -23,7 +30,11 @@ function Hero() {
           você em todos os momentos.
         </p>
 
-        <a href="#novidades" className="hero-button">
+        <a
+          href="#novidades"
+          onClick={irParaNovidades}
+          className="hero-button"
+        >
           Comprar agora
           <span>→</span>
         </a>
@@ -32,11 +43,9 @@ function Hero() {
           <span className="hero-highlight-line"></span>
           <span>SEU ESTILO. SUA IDENTIDADE.</span>
         </div>
-
       </div>
 
       <div className="hero-image">
-
         <div className="hero-image-placeholder">
           <div className="hero-image-overlay">
             <span className="hero-image-small">
@@ -52,9 +61,7 @@ function Hero() {
             </span>
           </div>
         </div>
-
       </div>
-
     </section>
   );
 }
