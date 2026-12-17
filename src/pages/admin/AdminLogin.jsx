@@ -65,13 +65,17 @@ function AdminLogin() {
       <section className="admin-login-card">
         <div className="admin-login-header">
           <span className="admin-label">
-            DIVA VITORIA FASHION
+            HYPERC IMPORTS
           </span>
 
           <h1>
             Área administrativa
           </h1>
 
+          <p>
+            Acesso restrito à administração da loja
+          </p>
+          
           <p>
             Entre para gerenciar sua loja.
           </p>

@@ -1932,7 +1932,7 @@ const sairDoAdmin = async () => {
       <header className="admin-header">
         <div>
           <span className="admin-label">
-            DIVA VITORIA FASHION
+            HYPERC IMPORTS
           </span>
 
           <h1>
@@ -2133,7 +2133,7 @@ const sairDoAdmin = async () => {
             </h2>
 
             <p>
-              Configure informações da DIVA VITORIA FASHION.
+              Configure informações da HYPERC IMPORTS.
             </p>
           </div>
         </button>
@@ -4601,7 +4601,7 @@ const sairDoAdmin = async () => {
           >
             {produtoEditando
   ? "Altere as informações do produto e salve as mudanças."
-  : "Cadastre uma nova peça da DIVA VITORIA FASHION."}
+  : "Cadastre uma nova peça da HYPERC IMPORTS."}
           </p>
         </div>
 

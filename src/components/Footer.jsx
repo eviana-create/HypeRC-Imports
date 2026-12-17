@@ -15,8 +15,8 @@ function Footer() {
 
           <a href="/" className="footer-logo">
             <img
-              src="/image/logo-hyperc.png"
-              alt="HYPERC — Urban, Sport, Lifestyle"
+              src={`${import.meta.env.BASE_URL}image/logo-hyperc.png`}
+              alt="HYPERC IMPORTS"
               className="footer-logo-image"
             />
           </a>

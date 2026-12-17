@@ -1132,3 +1132,453 @@
   }
 }
 
+/* =========================================
+   HYPERC IMPORTS — IDENTIDADE ADMINISTRATIVA
+   ========================================= */
+
+.admin {
+  min-height: 100vh;
+  background: #080d16 !important;
+  color: #f4f7fb !important;
+  padding: 40px 5%;
+}
+
+/* TEXTOS */
+
+.admin h1,
+.admin h2,
+.admin h3,
+.admin h4,
+.admin strong {
+  color: #f4f7fb;
+}
+
+.admin p,
+.admin span,
+.admin label {
+  color: #aab8c9;
+}
+
+/* CABEÇALHO */
+
+.admin-header {
+  max-width: 1200px;
+  margin-bottom: 40px;
+}
+
+.admin-label {
+  color: #00c8ff !important;
+  letter-spacing: 0.2em;
+  font-weight: 800;
+}
+
+.admin-header h1 {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.admin-header p {
+  color: #9eafc4;
+}
+
+.admin-voltar {
+  background: #00c8ff;
+  color: #07111d;
+  font-weight: 800;
+}
+
+.admin-voltar:hover {
+  background: #39d5ff;
+}
+
+/* CARDS PRINCIPAIS */
+
+.admin-card {
+  background: #111b2b;
+  border: 1px solid #22334a;
+  color: #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.admin-card:hover {
+  border-color: #00c8ff;
+  box-shadow: 0 12px 35px rgba(0, 200, 255, 0.10);
+}
+
+.admin-card h2 {
+  color: #ffffff;
+}
+
+.admin-card p {
+  color: #aab8c9;
+}
+
+.admin-card-icon {
+  background: rgba(0, 200, 255, 0.12);
+  color: #00c8ff;
+}
+
+/* RESUMO */
+
+.admin-resumo-item {
+  background: #111b2b;
+  border: 1px solid #22334a;
+}
+
+.admin-resumo-item span {
+  color: #aab8c9;
+}
+
+.admin-resumo-item strong {
+  color: #00c8ff;
+}
+
+/* PAINÉIS E SEÇÕES */
+
+.admin-produtos,
+.admin-pedido-andamento,
+.admin-pedido-atendimento,
+.admin-pedido-produtos-detalhe,
+.admin-pedido-info-box {
+  background: #111b2b;
+  border-color: #22334a;
+  color: #f4f7fb;
+}
+
+.admin-produtos-header h2,
+.admin-produto-info h3 {
+  color: #ffffff;
+}
+
+.admin-produtos-header p,
+.admin-produtos-carregando {
+  color: #aab8c9;
+}
+
+.admin-produtos-atualizar {
+  background: #00c8ff;
+  color: #07111d;
+}
+
+.admin-produtos-vazio {
+  background: #0b1422;
+  color: #aab8c9;
+  border: 1px dashed #29415a;
+}
+
+/* PRODUTOS */
+
+.admin-produto-card {
+  background: #0d1726;
+  border-color: #22334a;
+}
+
+.admin-produto-card:hover {
+  border-color: #00c8ff;
+  box-shadow: 0 12px 30px rgba(0, 200, 255, 0.08);
+}
+
+.admin-produto-info h3 {
+  color: #ffffff;
+}
+
+.admin-produto-categoria {
+  color: #9eafc4;
+}
+
+.admin-produto-preco {
+  color: #00c8ff;
+}
+
+.admin-produto-preco-antigo {
+  color: #718096;
+}
+
+.admin-produto-acao {
+  background: #152338;
+  border-color: #2b405b;
+  color: #eaf6ff;
+}
+
+.admin-produto-acao.editar:hover,
+.admin-produto-acao.status:hover {
+  background: #1b3049;
+  border-color: #00c8ff;
+}
+
+/* PEDIDOS — ABAS */
+
+.admin-pedido-aba {
+  background: #111b2b;
+  border-color: #2b405b;
+  color: #c5d2e0;
+}
+
+.admin-pedido-aba.ativa {
+  background: #00c8ff;
+  border-color: #00c8ff;
+  color: #07111d;
+}
+
+.admin-pedido-aba span {
+  background: #22334a;
+  color: #ffffff;
+}
+
+.admin-pedido-aba.ativa span {
+  background: #07111d;
+  color: #00c8ff;
+}
+
+/* RESUMO DOS PEDIDOS */
+
+.admin-pedidos-resumo-card,
+.admin-pedido-card,
+.admin-pedido-detalhe-cabecalho > div {
+  background: #111b2b;
+  border-color: #22334a;
+  color: #f4f7fb;
+}
+
+.admin-pedidos-resumo-card span {
+  color: #aab8c9;
+}
+
+.admin-pedidos-resumo-card strong {
+  color: #00c8ff;
+}
+
+.admin-pedidos-resumo-card small {
+  color: #8193aa;
+}
+
+/* FILTROS */
+
+.admin-pedidos-filtros {
+  background: #0d1726;
+  border-color: #22334a;
+}
+
+.admin-pedidos-filtros label {
+  color: #c5d2e0;
+}
+
+.admin-pedidos-filtros input,
+.admin-pedidos-filtros select {
+  background: #111b2b;
+  border-color: #30445e;
+  color: #ffffff;
+}
+
+.admin-pedidos-filtros input:focus,
+.admin-pedidos-filtros select:focus {
+  border-color: #00c8ff;
+}
+
+.admin-pedidos-limpar-filtros {
+  background: #152338;
+  border-color: #30445e;
+  color: #ffffff;
+}
+
+/* CARTÕES DE PEDIDOS */
+
+.admin-pedido-mini-label,
+.admin-pedido-card-topo small {
+  color: #8fa2b9;
+}
+
+.admin-pedido-card-topo h3 {
+  color: #ffffff;
+}
+
+.admin-pedido-card-dados div span,
+.admin-pedido-card-total span,
+.admin-pedido-atendimento > div:first-child > span,
+.admin-pedido-detalhe-cabecalho > div > span {
+  color: #8fa2b9;
+}
+
+.admin-pedido-card-dados strong,
+.admin-pedido-card-total strong {
+  color: #ffffff;
+}
+
+.admin-pedido-preview-item {
+  background: #0b1422;
+}
+
+.admin-pedido-preview-item span,
+.admin-pedido-preview-item small {
+  color: #aab8c9;
+}
+
+.admin-pedido-card-total {
+  border-color: #2b405b;
+}
+
+.admin-pedido-estoque {
+  color: #aab8c9;
+}
+
+/* BOTÕES DOS PEDIDOS */
+
+.admin-pedido-acoes button,
+.admin-pedido-atendimento-acoes button,
+.admin-pedido-copiar-endereco {
+  background: #152338;
+  border-color: #30445e;
+  color: #ffffff;
+}
+
+.admin-pedido-acoes .admin-pedido-acao-principal,
+.admin-pedido-atendimento-acoes .admin-pedido-acao-principal {
+  background: #00c8ff;
+  color: #07111d;
+  border-color: #00c8ff;
+}
+
+.admin-pedido-acoes .admin-pedido-acao-cancelar,
+.admin-pedido-atendimento-acoes .admin-pedido-acao-cancelar {
+  background: #451e29;
+  color: #ffb7c1;
+  border-color: #8d3548;
+}
+
+/* ANDAMENTO DO PEDIDO */
+
+.admin-pedido-etapa-ponto {
+  background: #152338;
+  border-color: #30445e;
+  color: #aab8c9;
+}
+
+.admin-pedido-etapa.concluida .admin-pedido-etapa-ponto {
+  background: #00c8ff;
+  border-color: #00c8ff;
+  color: #07111d;
+}
+
+.admin-pedido-etapa span {
+  color: #8193aa;
+}
+
+.admin-pedido-etapa.concluida span {
+  color: #ffffff;
+}
+
+.admin-pedido-total-final {
+  border-color: #30445e;
+}
+
+/* FORMULÁRIOS */
+
+.admin input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+.admin textarea,
+.admin select {
+  background: #0b1422 !important;
+  border: 1px solid #30445e !important;
+  color: #ffffff !important;
+}
+
+.admin input::placeholder,
+.admin textarea::placeholder {
+  color: #718096 !important;
+}
+
+.admin input:focus,
+.admin textarea:focus,
+.admin select:focus {
+  outline: none;
+  border-color: #00c8ff !important;
+  box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.10);
+}
+
+.admin input[type="checkbox"] {
+  accent-color: #00c8ff;
+}
+
+.admin input[type="color"] {
+  background: #111b2b;
+  border: 1px solid #30445e;
+}
+
+/* ELEMENTOS DO FORMULÁRIO COM ESTILOS INLINE */
+
+.admin form > div {
+  color: #f4f7fb;
+}
+
+.admin form h3 {
+  color: #00c8ff;
+}
+
+.admin form button[type="button"],
+.admin form button[type="submit"] {
+  background: #00c8ff !important;
+  color: #07111d !important;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.admin form button[type="button"]:hover,
+.admin form button[type="submit"]:hover {
+  background: #39d5ff !important;
+}
+
+.admin form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ÁREAS DE DESTAQUE */
+
+.admin-pedido-historico {
+  background: #211923;
+  border-color: #633c4b;
+}
+
+.admin-pedido-historico p {
+  color: #d0bac2;
+}
+
+.admin-pedido-historico-acoes button {
+  background: #152338;
+  border-color: #30445e;
+  color: #ffffff;
+}
+
+.admin-pedido-cancelado-banner {
+  background: #211923;
+  border-color: #633c4b;
+  color: #e3cbd2;
+}
+
+.admin-pedido-cancelado-banner strong {
+  color: #ff8d9f;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+  .admin {
+    padding: 25px 4%;
+  }
+
+  .admin-produtos {
+    padding: 18px;
+  }
+
+  .admin-pedido-card {
+    padding: 16px;
+  }
+
+  .admin-pedido-andamento,
+  .admin-pedido-atendimento,
+  .admin-pedido-produtos-detalhe {
+    padding: 16px;
+  }
+}
+
+
+
