@@ -4605,33 +4605,31 @@ const sairDoAdmin = async () => {
           </p>
         </div>
 
-        {sucessoProduto && (
-          <div
-            style={{
-              marginBottom: "25px",
-              padding: "16px",
-              borderRadius: "12px",
-              background: "#edf8ef",
-              color: "#286b35",
-              lineHeight: "1.5",
-            }}
-          >
-            <strong>
-              ✓ {sucessoProduto}
-            </strong>
+    {sucessoProduto && (
+  <div
+    style={{
+      marginBottom: "25px",
+      padding: "18px",
+      borderRadius: "12px",
+      background: "#063b2a",
+      color: "#ffffff",
+      border: "1px solid #00c878",
+      boxShadow: "0 0 12px rgba(0, 200, 120, 0.18)",
+      lineHeight: "1.6",
+      fontSize: "15px",
+    }}
+  >
+    <strong>
+      ✓ {sucessoProduto}
+    </strong>
 
-            <p
-              style={{
-                margin:
-                  "8px 0 0",
-              }}
-            >
-              O produto já foi salvo na coleção
-              <strong> produtos </strong>
-              do Firebase.
-            </p>
-          </div>
-        )}
+    <p style={{ margin: "8px 0 0" }}>
+      O produto já foi salvo na coleção
+      <strong> produtos </strong>
+      do Firebase.
+    </p>
+  </div>
+)}
 
         {erroUpload && (
           <div
