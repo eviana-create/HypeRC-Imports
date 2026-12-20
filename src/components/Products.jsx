@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   collection,
@@ -65,10 +66,10 @@ function Products() {
           </p>
         </div>
 
-        <a href="/loja" className="view-all">
-          Ver coleção completa
-          <span>→</span>
-        </a>
+        <Link to="/loja" className="view-all">
+            Ver coleção completa
+            <span>→</span>
+          </Link>
       </div>
 
       {carregando ? (
