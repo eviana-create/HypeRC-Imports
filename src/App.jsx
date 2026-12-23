@@ -34,15 +34,26 @@ import {
 } from "./context/ConfiguracoesContext";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
-    });
-  }, [pathname]);
+    const secao = location.state?.scrollTo;
+
+    if (secao) {
+      requestAnimationFrame(() => {
+        document.getElementById(secao)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    } else {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
+    }
+  }, [location]);
 
   return null;
 }
@@ -61,9 +72,19 @@ function Home() {
   return (
     <main>
       <Hero />
-      <Categories />
-      <Products />
-      <Offers />
+
+      <section id="categorias">
+        <Categories />
+      </section>
+
+      <section id="novidades">
+        <Products />
+      </section>
+
+      <section id="ofertas">
+        <Offers />
+      </section>
+
       <Benefits />
       <Instagram />
     </main>
