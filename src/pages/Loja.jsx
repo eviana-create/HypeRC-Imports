@@ -10,6 +10,15 @@ function Loja() {
   const [categoria, setCategoria] = useState("Todos");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const campoBuscaRef = useRef(null);
+
+  useEffect(() => {
+  const parametros = new URLSearchParams(window.location.search);
+
+  if (parametros.get("buscar") === "true") {
+    campoBuscaRef.current?.focus();
+  }
+}, []);
 
   useEffect(() => {
     async function carregarProdutos() {
@@ -182,8 +191,9 @@ function Loja() {
               </svg>
 
               <input
+                ref={campoBuscaRef}
                 type="text"
-                placeholder="Buscar produtos..."
+                placeholder="Buscar por nome ou categoria..."
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
               />

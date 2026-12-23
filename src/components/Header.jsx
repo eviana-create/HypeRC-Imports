@@ -49,9 +49,9 @@ function Header() {
   };
 
   const irParaLoja = () => {
-    fecharMenu();
-    navigate("/loja");
-  };
+  fecharMenu();
+  navigate("/loja?buscar=true");
+};
 
   const irParaCarrinho = () => {
     fecharMenu();
