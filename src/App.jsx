@@ -29,6 +29,10 @@ import Checkout from "./pages/Checkout";
 
 import PedidoConfirmado from "./pages/PedidoConfirmado";
 
+import {
+  ConfiguracoesProvider,
+} from "./context/ConfiguracoesContext";
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -69,10 +73,11 @@ function Home() {
 function App() {
   return (
     <HashRouter>
-      <CarrinhoProvider>
-        <ScrollToTop />
+  <CarrinhoProvider>
+    <ConfiguracoesProvider>
+      <ScrollToTop />
 
-        <Routes>
+      <Routes>
 
           <Route
             path="/"
@@ -138,9 +143,10 @@ function App() {
             element={<AdminGuard />}
           />
 
-        </Routes>
-      </CarrinhoProvider>
-    </HashRouter>
+          </Routes>
+            </ConfiguracoesProvider>
+              </CarrinhoProvider>
+              </HashRouter>
   );
 }
 

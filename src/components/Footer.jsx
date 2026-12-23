@@ -1,8 +1,21 @@
 
 import "./Footer.css";
+import {
+  useConfiguracoes,
+} from "../context/ConfiguracoesContext";
 
 function Footer() {
-  const whatsapp = "https://wa.me/5511933565305";
+  const { configuracoes } = useConfiguracoes();
+
+  const numeroWhatsapp = (
+    configuracoes.whatsapp || ""
+  ).replace(/\D/g, "");
+
+  const whatsapp = numeroWhatsapp
+    ? `https://wa.me/${numeroWhatsapp}`
+    : "#";
+
+  const instagram = configuracoes.instagram || "#";
 
   return (
     <footer className="footer">
@@ -16,20 +29,16 @@ function Footer() {
           <a href="/" className="footer-logo">
             <img
               src={`${import.meta.env.BASE_URL}image/logo-hyperc.png`}
-              alt="HYPERC IMPORTS"
+              alt={configuracoes.nomeLoja}
               className="footer-logo-image"
             />
           </a>
 
           <p>
-            URBAN. SPORT. LIFESTYLE.
-            <br />
-            Estilo, atitude e personalidade
-            para quem cria suas próprias regras.
+            {configuracoes.descricao}
           </p>
-
           <a
-            href="https://www.instagram.com/hyperc_imports/"
+            href={instagram}
             className="footer-instagram"
             target="_blank"
             rel="noopener noreferrer"
@@ -112,7 +121,9 @@ function Footer() {
             rel="noopener noreferrer"
           >
             <span>WhatsApp</span>
-            <strong>(11) 93356-5305 ↗</strong>
+            <strong>
+                {configuracoes.whatsapp} ↗
+              </strong>
           </a>
 
           <span className="footer-contact-label">

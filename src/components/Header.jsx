@@ -8,8 +8,13 @@ import { useCarrinho } from "../context/CarrinhoContext";
 
 import "./Header.css";
 
+import {
+  useConfiguracoes,
+} from "../context/ConfiguracoesContext";
+
 function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
+    const { configuracoes } = useConfiguracoes();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -67,7 +72,7 @@ function Header() {
           type="button"
           className="logo"
           onClick={voltarAoTopo}
-          aria-label="HYPERC - Página inicial"
+          aria-label={`${configuracoes.nomeLoja} - Página inicial`}
         >
           <img
           src={`${import.meta.env.BASE_URL}image/logo-hyperc.png`}

@@ -5,6 +5,9 @@ import {
   addDoc,
   getDocs,
   updateDoc,
+  getDoc,
+  setDoc,
+  writeBatch,
   deleteDoc,
   deleteField,
   doc,
@@ -79,31 +82,32 @@ function Admin() {
   const [carregandoProdutos, setCarregandoProdutos] = useState(false);
   const [mostrarProdutos, setMostrarProdutos] = useState(false);
   const [mostrarDashboard, setMostrarDashboard] = useState(false);
+  const [mostrarConfiguracoes, setMostrarConfiguracoes] = useState(false);
   const [mostrarFormulario, setMostrarFormulario] =
   useState(true);
 
   const [mostrarPedidos, setMostrarPedidos] =
   useState(false);
 
-const [pedidosAdmin, setPedidosAdmin] =
-  useState([]);
+  const [pedidosAdmin, setPedidosAdmin] =
+    useState([]);
 
-const [processandoPedido, setProcessandoPedido] =
-  useState("");
+  const [processandoPedido, setProcessandoPedido] =
+    useState("");
 
-const [carregandoPedidos, setCarregandoPedidos] =
-  useState(false);
+  const [carregandoPedidos, setCarregandoPedidos] =
+    useState(false);
 
-const [erroPedidos, setErroPedidos] =
-  useState("");
+  const [erroPedidos, setErroPedidos] =
+    useState("");
 
-const [pedidoSelecionado, setPedidoSelecionado] =
-  useState(null);
+  const [pedidoSelecionado, setPedidoSelecionado] =
+    useState(null);
 
-const [filtroPedidos, setFiltroPedidos] = useState("ativos");
-const [buscaPedidos, setBuscaPedidos] = useState("");
-const [filtroStatusPedido, setFiltroStatusPedido] = useState("todos");
-const PRAZO_HISTORICO_DIAS = 60;
+  const [filtroPedidos, setFiltroPedidos] = useState("ativos");
+  const [buscaPedidos, setBuscaPedidos] = useState("");
+  const [filtroStatusPedido, setFiltroStatusPedido] = useState("todos");
+  const PRAZO_HISTORICO_DIAS = 60;
 
   const dashboardRef = useRef(null);
   const [sucessoProduto, setSucessoProduto] = useState("");
@@ -111,6 +115,126 @@ const PRAZO_HISTORICO_DIAS = 60;
   const [produtoEditando, setProdutoEditando] = useState(null);
   const [salvandoEdicao, setSalvandoEdicao] = useState(false);
   const [processandoProduto, setProcessandoProduto] = useState("");
+
+  const [configuracoes, setConfiguracoes] = useState({
+  nomeLoja: "HYPERC IMPORTS",
+  descricao: "",
+  whatsapp: "",
+  instagram: "",
+  endereco: "",
+});
+
+  const [carregandoConfiguracoes, setCarregandoConfiguracoes] =
+    useState(false);
+
+  const [salvandoConfiguracoes, setSalvandoConfiguracoes] =
+    useState(false);
+
+  const [mensagemConfiguracoes, setMensagemConfiguracoes] =
+    useState("");
+
+  const [erroConfiguracoes, setErroConfiguracoes] =
+    useState("");
+
+  const carregarConfiguracoes = async () => {
+    setCarregandoConfiguracoes(true);
+    setErroConfiguracoes("");
+    setMensagemConfiguracoes("");
+
+    try {
+  const referencia = doc(
+    db,
+    "configuracoes",
+    "loja"
+  );
+
+  const snapshot = await getDoc(referencia);
+
+  if (snapshot.exists()) {
+    setConfiguracoes((anterior) => ({
+      ...anterior,
+      ...snapshot.data(),
+    }));
+  }
+} catch (error) {
+  console.error(
+    "Erro ao carregar configurações:",
+    error
+  );
+
+  setErroConfiguracoes(
+    "Não foi possível carregar as configurações."
+  );
+} finally {
+  setCarregandoConfiguracoes(false);
+}
+};
+
+const abrirConfiguracoes = async () => {
+  setMostrarProdutos(false);
+  setMostrarDashboard(false);
+  setMostrarFormulario(false);
+  setMostrarPedidos(false);
+
+  setMostrarConfiguracoes(true);
+
+  await carregarConfiguracoes();
+};
+
+const salvarConfiguracoes = async (event) => {
+  event.preventDefault();
+
+  setSalvandoConfiguracoes(true);
+  setErroConfiguracoes("");
+  setMensagemConfiguracoes("");
+
+  try {
+    const batch = writeBatch(db);
+
+    const dadosPublicos = {
+      nomeLoja: configuracoes.nomeLoja,
+      descricao: configuracoes.descricao,
+      whatsapp: configuracoes.whatsapp,
+      instagram: configuracoes.instagram,
+      endereco: configuracoes.endereco,
+    };
+
+    batch.set(
+      doc(db, "configuracoes", "loja"),
+      {
+        ...configuracoes,
+        atualizadoEm: serverTimestamp(),
+      },
+      { merge: true }
+    );
+
+    batch.set(
+      doc(db, "configuracoesPublicas", "loja"),
+      {
+        ...dadosPublicos,
+        atualizadoEm: serverTimestamp(),
+      },
+      { merge: true }
+    );
+
+    await batch.commit();
+
+    setMensagemConfiguracoes(
+      "Configurações salvas com sucesso!"
+    );
+  } catch (error) {
+    console.error(
+      "Erro ao salvar configurações:",
+      error
+    );
+
+    setErroConfiguracoes(
+      "Não foi possível salvar as configurações."
+    );
+  } finally {
+    setSalvandoConfiguracoes(false);
+  }
+};
 
 
   const [formulario, setFormulario] = useState({
@@ -2122,21 +2246,23 @@ const sairDoAdmin = async () => {
 
 
 
-        <button className="admin-card">
-          <span className="admin-card-icon">
-            ⚙️
-          </span>
+        <button
+        type="button"
+        className="admin-card"
+        onClick={abrirConfiguracoes}
+      >
+        <span className="admin-card-icon">
+          ⚙️
+        </span>
 
-          <div>
-            <h2>
-              Configurações
-            </h2>
+        <div>
+          <h2>Configurações</h2>
 
-            <p>
-              Configure informações da HYPERC IMPORTS.
-            </p>
-          </div>
-        </button>
+          <p>
+            Configure informações da HYPERC IMPORTS.
+          </p>
+        </div>
+      </button>
 
       </section>
 
@@ -4527,7 +4653,136 @@ const sairDoAdmin = async () => {
 
       {/* RESUMO */}
 
-      <section className="admin-resumo">
+      {/* CONFIGURAÇÕES DA LOJA */}
+
+{mostrarConfiguracoes && (
+  <section className="admin-configuracoes">
+
+    <div className="admin-configuracoes-header">
+      <span className="admin-label">
+        PERSONALIZAÇÃO DA LOJA
+      </span>
+
+      <h2>Configurações</h2>
+
+      <p>
+        Gerencie as informações institucionais e os contatos da HYPERC.
+      </p>
+    </div>
+
+    {carregandoConfiguracoes ? (
+      <p>Carregando configurações...</p>
+    ) : (
+      <form onSubmit={salvarConfiguracoes}>
+
+        <div className="admin-configuracoes-grupo">
+          <h3>🏪 Identidade da loja</h3>
+
+          <label>Nome da loja</label>
+
+          <input
+            type="text"
+            value={configuracoes.nomeLoja}
+            onChange={(event) =>
+              setConfiguracoes((anterior) => ({
+                ...anterior,
+                nomeLoja: event.target.value,
+              }))
+            }
+            required
+          />
+
+          <label>Descrição da loja</label>
+
+          <textarea
+            rows="4"
+            value={configuracoes.descricao}
+            onChange={(event) =>
+              setConfiguracoes((anterior) => ({
+                ...anterior,
+                descricao: event.target.value,
+              }))
+            }
+            placeholder="Descreva a HYPERC e seu estilo."
+          />
+        </div>
+
+        <div className="admin-configuracoes-grupo">
+          <h3>📱 Contato e redes sociais</h3>
+
+          <label>WhatsApp</label>
+
+          <input
+            type="text"
+            value={configuracoes.whatsapp}
+            onChange={(event) =>
+              setConfiguracoes((anterior) => ({
+                ...anterior,
+                whatsapp: event.target.value,
+              }))
+            }
+            placeholder="Ex: 5511999999999"
+          />
+
+          <label>Instagram</label>
+
+          <input
+            type="url"
+            value={configuracoes.instagram}
+            onChange={(event) =>
+              setConfiguracoes((anterior) => ({
+                ...anterior,
+                instagram: event.target.value,
+              }))
+            }
+            placeholder="https://www.instagram.com/sua_loja/"
+          />
+
+          <label>Endereço ou localização</label>
+
+          <input
+            type="text"
+            value={configuracoes.endereco}
+            onChange={(event) =>
+              setConfiguracoes((anterior) => ({
+                ...anterior,
+                endereco: event.target.value,
+              }))
+            }
+            placeholder="Informação opcional"
+          />
+        </div>
+
+        {mensagemConfiguracoes && (
+          <div className="admin-configuracoes-sucesso">
+            ✓ {mensagemConfiguracoes}
+          </div>
+        )}
+
+        {erroConfiguracoes && (
+          <div className="admin-configuracoes-erro">
+            {erroConfiguracoes}
+          </div>
+        )}
+
+        <button
+          type="submit"
+          className="admin-configuracoes-salvar"
+          disabled={salvandoConfiguracoes}
+        >
+          {salvandoConfiguracoes
+            ? "Salvando..."
+            : "Salvar configurações"}
+        </button>
+
+      </form>
+    )}
+
+  </section>
+)}
+
+     {!mostrarConfiguracoes && (
+  <section className="admin-resumo">
 
         <div className="admin-resumo-item">
           <span>
@@ -4564,19 +4819,12 @@ const sairDoAdmin = async () => {
 
       </section>
 
+      )}
+
       {/* FORMULÁRIO */}
 
       {mostrarFormulario && (
-      <section
-        style={{
-          maxWidth: "1200px",
-          margin: "30px auto 0",
-          padding: "30px",
-          border: "1px solid #e8e1dc",
-          borderRadius: "18px",
-          background: "white",
-        }}
-      >
+      <section className="admin-formulario">
 
         <div
           style={{
@@ -4587,11 +4835,9 @@ const sairDoAdmin = async () => {
             PRODUTOS
           </span>
 
-          <h2>
-  {produtoEditando
-    ? "Editar produto"
-    : "Cadastrar produto"}
-</h2>
+        <h2 className="admin-formulario-titulo">
+          {produtoEditando ? "Editar produto" : "Cadastrar produto"}
+        </h2>
 
           <p
             style={{
