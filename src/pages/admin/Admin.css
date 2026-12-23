@@ -1494,3 +1494,45 @@
   background: #451f28;
   border: 1px solid #8d3948;
 }
+.admin-sair {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 20px;
+
+  background: rgba(255, 75, 75, 0.08);
+  color: #ff8585;
+
+  border: 1px solid rgba(255, 75, 75, 0.35);
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.admin-sair svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-sair:hover {
+  background: #d93636;
+  border-color: #d93636;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(217, 54, 54, 0.2);
+}
+
+.admin-sair:active {
+  transform: translateY(0);
+}

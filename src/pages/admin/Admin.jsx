@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { signOut } from "firebase/auth";
+import { useNavigate } from "react-router-dom";
 import {
   collection,
   addDoc,
@@ -73,6 +74,8 @@ const historicoFormatarData = (timestamp) => {
 };
 
 function Admin() {
+
+  const navigate = useNavigate();
   const [imagemTeste, setImagemTeste] = useState("");
   const [carregandoUpload, setCarregandoUpload] = useState(false);
   const [erroUpload, setErroUpload] = useState("");
@@ -2036,17 +2039,16 @@ const sairDoAdmin = async () => {
   try {
     await signOut(auth);
 
-    window.location.href =
-      "/login-admin";
+    navigate("/login-admin", {
+      replace: true,
+    });
   } catch (error) {
     console.error(
       "Erro ao sair do painel:",
       error
     );
 
-    alert(
-      "Não foi possível sair do painel. Tente novamente."
-    );
+    alert("Não foi possível sair do painel.");
   }
 };
 
@@ -2078,30 +2080,27 @@ const sairDoAdmin = async () => {
           <button
             className="admin-voltar"
             type="button"
-            onClick={() => {
-              window.location.href =
-                "/loja";
-            }}
+            onClick={() => navigate("/loja")}
           >
             Voltar para a loja
           </button>
 
           <button
+            className="admin-sair"
             type="button"
             onClick={sairDoAdmin}
-            style={{
-              minHeight: "44px",
-              padding: "0 16px",
-              border: "1px solid #e8e1dc",
-              borderRadius: "10px",
-              background: "#fcebea",
-              color: "#a33",
-              fontWeight: "700",
-              cursor: "pointer",
-            }}
           >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M10 17l5-5-5-5" />
+              <path d="M15 12H3" />
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
             Sair
           </button>
+
         </div>
       </header>
 
