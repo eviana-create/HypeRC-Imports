@@ -48,36 +48,41 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 25px;
 }
 
-.desktop-nav a {
+.desktop-nav button {
   position: relative;
   color: #f2f4f8;
-  text-decoration: none;
-  font-size: 14px;
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
   transition: color 0.25s ease;
 }
 
-.desktop-nav a::after {
+.desktop-nav button::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -8px;
+  bottom: 2px;
   width: 0;
   height: 2px;
-  background: #1769ff;
+  background: #00d5ff;
   transition: width 0.25s ease;
 }
 
-.desktop-nav a:hover {
-  color: #4385ff;
+.desktop-nav button:hover {
+  color: #00d5ff;
 }
 
-.desktop-nav a:hover::after {
+.desktop-nav button:hover::after {
   width: 100%;
 }
 
@@ -101,12 +106,15 @@
   cursor: pointer;
   color: #fff;
   border-radius: 50%;
-  transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    color 0.25s ease;
 }
 
 .icon-button:hover {
-  background: rgba(23, 105, 255, 0.15);
-  color: #4385ff;
+  background: rgba(0, 213, 255, 0.12);
+  color: #00d5ff;
 }
 
 .icon-button:active {
@@ -128,10 +136,10 @@
   height: 17px;
   padding: 0 4px;
   border-radius: 50%;
-  background: #1769ff;
-  color: white;
+  background: #00d5ff;
+  color: #081018;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -159,7 +167,7 @@
 }
 
 .menu-button:hover span {
-  background: #4385ff;
+  background: #00d5ff;
 }
 
 .mobile-menu {
@@ -168,13 +176,17 @@
 
 /* TABLET */
 
-@media (max-width: 900px) {
-  .desktop-nav {
-    gap: 18px;
+@media (max-width: 1100px) {
+  .header-container {
+    padding: 0 20px;
   }
 
-  .desktop-nav a {
-    font-size: 12px;
+  .desktop-nav {
+    gap: 15px;
+  }
+
+  .desktop-nav button {
+    font-size: 11px;
   }
 
   .logo-image {
@@ -222,20 +234,22 @@
     background: rgba(8, 10, 15, 0.98);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    transition: max-height 0.35s ease, opacity 0.25s ease;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.25s ease;
   }
 
   .mobile-menu.open {
-    max-height: 400px;
+    max-height: 500px;
     opacity: 1;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .mobile-menu a,
   .mobile-menu button {
     padding: 16px 24px;
     color: #f2f4f8;
     text-decoration: none;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.8px;
@@ -245,11 +259,33 @@
     border: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     cursor: pointer;
+    transition:
+      color 0.25s ease,
+      background 0.25s ease;
   }
 
-  .mobile-menu a:hover,
   .mobile-menu button:hover {
-    color: #4385ff;
-    background: rgba(23, 105, 255, 0.08);
+    color: #00d5ff;
+    background: rgba(0, 213, 255, 0.08);
+  }
+}
+
+/* TELAS MUITO PEQUENAS */
+
+@media (max-width: 380px) {
+  .header-container {
+    padding: 0 6px;
+  }
+
+  .logo-image {
+    width: 125px;
+  }
+
+  .menu-button {
+    width: 36px;
+  }
+
+  .icon-button {
+    width: 34px;
   }
 }
