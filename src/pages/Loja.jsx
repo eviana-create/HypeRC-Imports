@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase/firebaseConfig";
 import ProductCard from "../components/ProductCard";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./Loja.css";
 
 function Loja() {
