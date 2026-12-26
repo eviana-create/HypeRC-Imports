@@ -304,3 +304,71 @@
     font-size: 10px;
   }
 }
+
+/* ========================================
+   HYPERC — ACABAMENTO DOS CONTROLES
+======================================== */
+
+.loja .busca-container {
+  width: 340px;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid #29394e;
+  border-radius: 7px;
+  background: #101a29;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.loja .busca-container:focus-within {
+  border-color: #00c8ff;
+  box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.08);
+}
+
+.loja .busca-container svg {
+  position: static;
+  flex-shrink: 0;
+}
+
+.loja .busca-container input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+}
+
+.loja .busca-container input:focus {
+  border-color: transparent;
+}
+
+.loja .busca-container button {
+  position: static;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #1b293a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.loja .categorias-filtro button {
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.loja .categorias-filtro button.ativo {
+  box-shadow: 0 3px 12px rgba(0, 200, 255, 0.12);
+}
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+  .loja .busca-container {
+    width: 100%;
+  }
+}
